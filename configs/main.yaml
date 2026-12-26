@@ -1,0 +1,42 @@
+# The main experiment grid (full grid). Each block expands to one run per
+# corpus size x budget x retriever x position listed. Change `generator` here only.
+defaults:
+  split: validation
+  sample: samples/qasper_val_300.json
+  generator: claude-opus-5-5
+  effort: medium
+  seed: 0
+  distractors: hard
+
+blocks:
+  closed_book:
+    system: closed_book
+  oracle:
+    system: oracle
+  main_lc:
+    system: long_context
+    corpus_sizes: [5, 10, 20, 40, 80]
+  main_rag:
+    system: rag
+    retrievers: [bm25, dense, hybrid, rerank]
+    corpus_sizes: [5, 10, 20, 40, 80]
+    budgets: [16000]
+  budget_sweep:
+    system: rag
+    retrievers: [bm25, dense, hybrid, rerank]
+    corpus_sizes: [20, 80]
+    budgets: [4000, 64000]
+  position:
+    system: long_context
+    corpus_sizes: [20]
+    positions: [start, middle, end]
+  random_lc:
+    system: long_context
+    corpus_sizes: [40]
+    distractors: random
+  random_rag:
+    system: rag
+    retrievers: [rerank]
+    corpus_sizes: [40]
+    budgets: [16000]
+    distractors: random

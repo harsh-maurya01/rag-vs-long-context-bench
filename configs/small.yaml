@@ -1,0 +1,28 @@
+# A cheaper version of main.yaml with the same questions asked of every condition:
+# 100 questions, corpus sizes 5 / 20 / 80, the two strongest retrievers, no budget sweep.
+# Still tests H1 (N=5), H2 (N=80), H4 (position), H5 (failures) and H6 (smaller power).
+defaults:
+  split: validation
+  sample: samples/qasper_val_100.json
+  generator: claude-sonnet-5-5
+  effort: medium
+  seed: 0
+  distractors: hard
+
+blocks:
+  closed_book:
+    system: closed_book
+  oracle:
+    system: oracle
+  main_lc:
+    system: long_context
+    corpus_sizes: [5, 20, 80]
+  main_rag:
+    system: rag
+    retrievers: [hybrid, rerank]
+    corpus_sizes: [5, 20, 80]
+    budgets: [16000]
+  position:
+    system: long_context
+    corpus_sizes: [20]
+    positions: [start, middle, end]

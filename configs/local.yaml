@@ -1,0 +1,23 @@
+# Second generator on a local 6 GB GPU: Qwen3 4B through Ollama.
+# Only conditions whose prompts fit a ~24k-token window: closed book, oracle, RAG at 4k and 16k.
+# Long context is impossible here (5 papers = ~36k tokens), so this checks whether the RAG
+# findings (retriever ranking, budget, failure causes) hold for a small open model.
+# Set OPENAI_CONTEXT_LIMIT=24576 so the runner refuses anything that would not fit.
+defaults:
+  split: validation
+  sample: samples/qasper_val_100.json
+  generator: openai:qwen3:4b
+  effort: medium
+  seed: 0
+  distractors: hard
+
+blocks:
+  local_closed_book:
+    system: closed_book
+  local_oracle:
+    system: oracle
+  local_rag:
+    system: rag
+    retrievers: [bm25, dense, hybrid, rerank]
+    corpus_sizes: [5, 20, 80]
+    budgets: [4000, 16000]

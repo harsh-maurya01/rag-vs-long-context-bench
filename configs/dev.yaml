@@ -1,0 +1,22 @@
+# Development runs on the train split (prompt checks, judge validation). Never report these.
+defaults:
+  split: train
+  sample: samples/qasper_train_dev_100.json
+  generator: claude-opus-5-5
+  effort: medium
+  seed: 0
+  distractors: hard
+
+blocks:
+  dev_closed_book:
+    system: closed_book
+  dev_oracle:
+    system: oracle
+  dev_lc:
+    system: long_context
+    corpus_sizes: [5, 20]
+  dev_rag:
+    system: rag
+    retrievers: [bm25, dense, hybrid, rerank]
+    corpus_sizes: [5, 20]
+    budgets: [16000]

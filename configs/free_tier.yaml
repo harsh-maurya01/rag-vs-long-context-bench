@@ -1,0 +1,30 @@
+# Gemini Flash on Google's free API tier as the generator.
+# Same 100 questions and design as small.yaml. Long context at N=80 (~560k tokens a prompt)
+# is left out because free-tier tokens-per-minute limits are usually below that; add 80 to
+# corpus_sizes if your limit at aistudio.google.com/rate-limit is higher.
+# The judge must not be Gemini or Gemma (same family): use the local Qwen judge.
+defaults:
+  split: validation
+  sample: samples/qasper_val_100.json
+  generator: openai:gemini-3.8-flash
+  effort: medium
+  seed: 0
+  distractors: hard
+
+blocks:
+  closed_book:
+    system: closed_book
+  oracle:
+    system: oracle
+  main_lc:
+    system: long_context
+    corpus_sizes: [5, 10, 20, 40]
+  main_rag:
+    system: rag
+    retrievers: [bm25, dense, hybrid, rerank]
+    corpus_sizes: [5, 10, 20, 40, 80]
+    budgets: [16000]
+  position:
+    system: long_context
+    corpus_sizes: [20]
+    positions: [start, middle, end]
